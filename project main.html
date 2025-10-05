@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+<title>Amboli Hill Station</title>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 2rem;
+      color: #fff;
+    }
+
+    video.background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .centered-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #2a9931;
+      z-index: 1;
+    }
+
+    .cta {
+      position: fixed;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      width: auto;
+      z-index: 1000;
+    }
+
+    .cta button {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: white;
+      background-color: #ff6600;
+      border: 2px solid #ff6600;
+      border-radius: 50px;
+      height: 50px;
+      width: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+      z-index: 1001;
+      pointer-events: auto;
+      box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+    }
+
+    .cta button:hover {
+      background-color: #e55a00;
+      border-color: #e55a00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      z-index: 2000;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 5%;
+      background-color: rgba(255, 255, 255, 0.2);
+      height: 30px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 1001;
+    }
+
+    nav a {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: rgb(53, 53, 53);
+      width: 110px;
+      text-align: center;
+      padding: 15px 0;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      position: relative;
+      z-index: 1002;
+      pointer-events: auto;
+    }
+
+    .active {
+      background-color: #16423c;
+      color: white;
+    }
+
+    nav a:hover {
+      background-color: #16423c;
+      color: white;
+    }
+
+    nav:hover > a:not(:hover) {
+      background-color: transparent;
+      color: rgb(53, 53, 53);
+    }
+
+    .title {
+      margin: 2rem 0;
+    }
+
+    .slider {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+    }
+
+    .slider i {
+      font-size: 2rem;
+      margin: 0.5rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000; /* make sure it's above video */
+      padding-top: 50px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 900px;
+      color: #000;
+      text-align: center;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      z-index: 10001;
+    }
+
+    .close-btn {
+      color: #000;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #eee;
+      border-radius: 50%;
+      padding: 0 8px;
+    }
+
+    .image-caption {
+      font-weight: bold;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: #000;
+    }
+
+    /* Force paragraphs full width & visible */
+    #exploreModal .modal-content p {
+      display: block !important;
+      text-align: justify !important;
+      font-weight: bold !important;
+      margin: 1rem 0 !important;
+      line-height: 1.6 !important;
+      white-space: normal !important;
+      word-wrap: break-word !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 0 10px !important;
+      color: #000 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    /* make first two captions normal */
+.image-caption:first-of-type,
+.image-caption:nth-of-type(2) {
+  font-weight: normal !important;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video class="background-video" autoplay muted loop playsinline id="bgVideo">
+    <source src="amboli_HSjfU05O.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <header>
+    <nav>
+      <a href="project.html" class="nav-items">Home</a>
+      <a class="nav-items" onclick="showAbout()">About</a>
+      <a href="#" class="nav-items" onclick="loadPlaces(); return false;">Places</a>
+      <a href="#" class="nav-items" onclick="loadHiddenWaterfalls(); return false;">Hidden Waterfalls</a>
+      <a href="#" class="nav-items" onclick="loadBookGuide(); return false;">BookGuide</a>
+      <a href="#" class="nav-items" onclick="loadContact(); return false;">Contact</a>
+      <a href="#" class="nav-items" onclick="loadReview(); return false;">Review</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <div class="title">
+      <h3>The Land of Waterfalls</h3>
+      <h1>Amboli</h1>
+    </div>
+
+  
+
+  
+
+    <div class="info-wrap">
+      <p>Amboli is a peaceful hill station in Maharashtra, known for its misty forests and scenic waterfalls. It's a hidden gem in the Sahyadri hills, perfect for nature lovers.</p>
+    </div>
+
+    <div class="cta">
+      <button onclick="openModal()">
+        Explore More
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <div class="slider">
+      <i class="fa-solid fa-chevron-left"></i>
+      <i class="fa-solid fa-chevron-right" id="nextVideoBtn"></i>
+    </div>
+  </div>
+
+  <!-- Modal Section -->
+  <div id="exploreModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h1>Amboli — a biodiversity hotspot that blooms every season</h1>
+
+      <!-- First Image -->
+      <img src="ghatamboli.jpg" alt="Scenic view of Amboli Ghat" style="width:80%; max-width:600px; height:auto;">
+      <div class="image-caption">Scenic view of Amboli Ghat</div>
+
+      <!-- First Paragraph -->
+      <p>
+        Amboli—this word if you are from Goa or from the surrounding areas of Belgaum and Sawantwadi,
+        will ring bells of a highly scenic place known for its natural beauty.
+        For coastal people of Goa, Amboli is a hill station as it is around 700 meters above sea level,
+        a biodiversity hotspot as it is nestled in the wonders of the Western Ghats.
+      </p>
+
+      <!-- Second Paragraph -->
+      <p>
+        Amboli is part of the southern Konkan Division in Sindhudurg district, Maharashtra,
+        and is around 65 kilometers from the town of Belgavi in Karnataka.
+        Thus, many travellers cross this Amboli ghat to reach this town.
+        While coming back we also explored Tillari ghat which is known for its steep hairpin curves.
+        But, it is a stunning place with diverse vegetation and amazing views.
+      </p>
+
+      <!-- Second Image -->
+      <img src="relishlocalmeal.jpg" alt="Description of image" style="width:80%; max-width:600px; height:auto;">
+      <div class="image-caption">
+        Relish local meals of Amboli. These fermented pancakes are a local delicacy known as आंबोळी.
+      </div>
+
+      <!-- Third Paragraph -->
+      <p>
+        About Amboli: This place comes in its full glory during four months of monsoon season from June to September,
+        as it gives birth to various waterfalls, streams, thick green vegetation, and even reverse waterfalls like at Kavlesaad.
+        Thus, attracting hordes of tourists to enjoy these waterfalls, which results in a lot of garbage issues around these pristine places
+        and even tragic incidents of death, as most of the time people do not follow any safety standards.
+      </p>
+
+      <!-- Fourth Paragraph -->
+      <p>
+        Due to these various reasons, I stopped visiting such places during monsoon.
+        And also I believe that every season has its beauty and one should enjoy each one of them.
+      </p>
+      <!-- third Image -->
+<img src="kavlesaad.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+  View from Kavlesaad is breathtaking
+</div>
+
+<!-- New Paragraphs -->
+<p>
+  Thus, I explored Amboli in the winter season, in the first week of January this year.
+  It was a great time to explore as there were hardly any tourists, favourable climate and pretty flowering trees around.
+  However, I was expecting it to be colder, but I am assuming it was because of sudden rainfall in a few pockets around Goa
+  and surrounding areas it impacted the cold weather.
+</p>
+
+<p>
+  The main reason for my visit is to explore the place of the Hiranyakeshi temple, which is in a sacred grove situated inside a small cave.
+  What makes this place special is a pond that is home to a small species of fish, which is highly endemic as it is found only in this pond.
+  It was discovered around three years ago by a researcher Tejas Thackeray (son of former chief minister of Maharashtra, Uddhav Thackeray),
+  and his team. This new fish is known as the ‘Hiranyakeshi loach’ and its botanical name is ‘Schistura Hiranyakeshi’,
+  which is a rare sub-species of Schistura, a freshwater loach.
+  The fish is named after the Hiranyakeshi River, which originates from this pond.
+</p>
+<img src="hirnyakeshi.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+The pond at Hiranyakeshi temple is a home of endemic species of fish
+</div>
+<img src="temple.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+Such information boards at Hiranyakeshi temple make visitors aware to maintain the sanctity of the place
+</div>
+<p>
+  This name also represents the golden fish as ‘Hiranyakeshi’ means one with golden hair. It represents Goddess Parvati. This is not the first time that in Amboli a rare species is found. It is home to many species of amphibians, butterflies, and reptiles and some of them are even endemic to this region. Thus, this place is a biodiversity hotspot and not just a weekend or a picnic destination.
+
+To my surprise, even though I was visiting during the ‘dry season’ I came across the blooming of various trees, wildflowers, and creepers, which just added to my sense of wonder and excitement.
+</p>
+<img src="palashflower.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+The forests of Amboli were blooming with flowers of Palash
+</div>
+<p>
+  The most distinct being the blooming of Palash or Forest Fire tree. Due to the orange colour hue of its flowers, the tree is noticed amidst the various shades of green in the forested areas of Amboli.
+</p>
+<img src="malabarica image.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+Ixora brachiata and Hewittia malabarica
+</div>
+<img src="nicotianaefolia.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+From above: Butea monosperma, Capparis sp, (white flower) Gnidia glauca (yellow flowers) and Lobelia nicotianaefolia
+</div>
+<img src="showy Silk.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+Flower of Showy Silk Cotton Tree (Bombax insigne) and not to confuse with red cotton silk tree that has red coloured flowers. This tree is rarely seen compared to the red flower ones.
+</div>
+<p>
+  During my two-day trip, I also visited the Kavlesaad, to understand the vastness of the Western Ghats. As now this spot is deserted as there are no waterfalls there, it makes an interesting visit. You can understand the majestic ghats in a much more intimate way, with no noise, or disturbances around. But, sadly like many other places, it is also marred with plastic littering brought by curious tourists. It is heart breaking to witness such a mess in such pristine and ecologically important spaces. I wonder when we as a society will realize our duty and responsibility to keep our public places clean.
+</p>
+<img src="garbage.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+Garbage lying at the waterfall points. This just show how insensitive we are towards our natural heritage
+</div>
+<p>
+  We then also explored another waterfall spot known as Nangartaas, known for its narrow gorge. The water falls in this gorge are from a height of around 40 feet. The waterfall I am assuming is perennial. Next to it is a shrine of a guardian deity or ‘rakhandar’ and locals believe that it was he who created this gorge thus providing water to nearby villages.
+</p>
+<img src="Nagartaas waterfall.jpeg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+Waterfall at Nangartaas which looks perennial
+</div>
+<p>
+  Such beliefs help us to retain such places from habitat loss and other human interventions. But at the same time, it is necessary to maintain the sanctity of such places to revere them and appreciate them in more profound way.
+</p>
+<img src="viewamboli.jpg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+View of beautiful forests of Western Ghats from Amboli ghat
+</div>
+<p style="text-align:center !important; font-weight:bold !important; font-style:italic !important;">
+  Thanks to Dr. M. K. Janarthanam for helping in identifying the flowers of Amboli.
+</p>
+
+<img src="flowers of amboli.jpeg" alt="View from Kavlesaad" style="width:80%; max-width:600px; height:auto;">
+<div class="image-caption" style="font-weight:normal;">
+ have visited Amboli many times before. Prior to this, I visited Mrugaya Homestay which is managed by naturalists Parag and Shraddha Rangnekar.</div>
+</div>
+  </div>
+
+  <!-- About Page Content -->
+  <div id="aboutContent" class="about-container" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow-y: auto; z-index: 1000; background: transparent;">
+    <!-- Close Button -->
+    <button onclick="closeAbout()" style="position: fixed; top: 20px; right: 20px; z-index: 1001; background: rgba(42, 153, 49, 0.9); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">&times;</button>
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="hero-content">
+        <h1 class="about-title">About ExploreScape</h1>
+        <p class="about-subtitle">Discover the Hidden Gems of Nature</p>
+      </div>
+      <div class="hero-image">
+        <img src="Nagartaas waterfall.jpeg" alt="Nagartaas Waterfall" class="hero-img">
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="our-story">
+      <div class="story-content">
+        <h2>Our Story</h2>
+        <p>ExploreScape was born from a passion for discovering the untouched beauty of nature's hidden treasures. We believe that the most breathtaking experiences lie off the beaten path, waiting to be explored by adventurous souls.</p>
+        
+        <p>Our journey began in the misty hills of Amboli, where cascading waterfalls and lush greenery create a paradise for nature lovers. From there, we've expanded our mission to showcase the most spectacular hidden waterfalls and natural wonders across the region.</p>
+      </div>
+      <div class="story-images">
+        <img src="ghatamboli.jpg" alt="Amboli Ghat" class="story-img">
+        <img src="flowers of amboli.jpeg" alt="Amboli Flowers" class="story-img">
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+      <div class="mission-card">
+        <div class="mission-icon">
+          <i class="fas fa-mountain"></i>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To connect travelers with nature's most spectacular hidden gems while promoting sustainable and responsible tourism.</p>
+      </div>
+      
+      <div class="mission-card">
+        <div class="mission-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3>Our Vision</h3>
+        <p>Creating unforgettable experiences that inspire people to appreciate and protect our natural heritage for future generations.</p>
+      </div>
+      
+      <div class="mission-card">
+        <div class="mission-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3>Our Values</h3>
+        <p>Adventure, sustainability, authenticity, and respect for local communities and their natural environment.</p>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2>What Makes Us Special</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h4>Hidden Locations</h4>
+          <p>We specialize in discovering and sharing the most secluded and pristine natural locations that most travelers never find.</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h4>Expert Guides</h4>
+          <p>Our local guides have intimate knowledge of the terrain and can share fascinating stories about each location's history and ecology.</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h4>Photography Tours</h4>
+          <p>Capture stunning moments with our specialized photography tours designed for both amateur and professional photographers.</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h4>Eco-Friendly</h4>
+          <p>We're committed to sustainable tourism practices that preserve the natural beauty of these locations for future generations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <h2>Meet Our Team</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-photo">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>Aryan Gawade</h4>
+          <p class="member-role">Founder & Lead Guide</p>
+          <p>With over 10 years of experience exploring the Western Ghats, Aryan founded Amboli Hill Station to share his passion for hidden natural wonders.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i>agawade798@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 9403246362</p>
+            <p><i class="fab fa-linkedin"></i> linkedin.com/in/aryanagawade</p>
+          </div>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-photo">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>Vinayak Natlekar</h4>
+          <p class="member-role">Nature Photographer</p>
+          <p>Vinayak captures the essence of each location through his lens, helping travelers see the beauty that awaits them.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> vinayaknatlekar18@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 7588269873</p>
+            <p><i class="fab fa-instagram"></i> @amboli_hills</p>
+          </div>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-photo">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>Bhavesh Gawade</h4>
+          <p class="member-role">Adventure Coordinator</p>
+          <p>Bhavesh ensures every trip is safe, well-planned, and filled with unforgettable moments of discovery.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> bgawade@.com</p>
+            <p><i class="fas fa-phone"></i> +91 8275447714</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 76543 21098</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-cta">
+      <div class="cta-content">
+        <h2>Ready to Explore?</h2>
+        <p>Join us on an unforgettable journey to discover nature's hidden masterpieces</p>
+        <button class="cta-button">
+          Start Your Adventure
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Places Content (Hidden by default) -->
+  <div id="placesContent" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow-y: auto; z-index: 1000; background: #fff;">
+    <!-- Close Button -->
+    <button onclick="closePlaces()" style="position: fixed; top: 20px; right: 20px; z-index: 1001; background: rgba(42, 153, 49, 0.9); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">&times;</button>
+    <!-- Places Hero Section -->
+    <section class="places-hero">
+      <div class="places-hero-content">
+        <h1 class="places-title">Discover Amazing Places</h1>
+        <p class="places-subtitle">Find curated routes and tips for unforgettable journeys</p>
+      </div>
+    </section>
+
+    <!-- Places Grid Section -->
+    <section class="places-section">
+      <div class="places-grid">
+        <div class="place-card">
+          <div class="place-image">
+            <img src="Nagartaas waterfall.jpeg" alt="Nagartaas Waterfall">
+          </div>
+          <div class="place-content">
+            <h3>Nagartaas Waterfall</h3>
+            <p class="place-location"><i class="fas fa-map-marker-alt"></i> Amboli, Maharashtra</p>
+            <p>A spectacular waterfall cascading down rocky cliffs, surrounded by lush greenery. Perfect for nature photography and peaceful meditation.</p>
+            <div class="place-features">
+              <span class="feature-tag">Waterfall</span>
+              <span class="feature-tag">Photography</span>
+              <span class="feature-tag">Trekking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card">
+          <div class="place-image">
+            <img src="ghatamboli.jpg" alt="Amboli Ghat">
+          </div>
+          <div class="place-content">
+            <h3>Amboli Ghat</h3>
+            <p class="place-location"><i class="fas fa-map-marker-alt"></i> Western Ghats, Maharashtra</p>
+            <p>Scenic mountain pass with winding roads, misty valleys, and panoramic views. A paradise for adventure seekers and nature lovers.</p>
+            <div class="place-features">
+              <span class="feature-tag">Mountain Pass</span>
+              <span class="feature-tag">Scenic Drive</span>
+              <span class="feature-tag">Adventure</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card">
+          <div class="place-image">
+            <img src="flowers of amboli.jpeg" alt="Amboli Flowers">
+          </div>
+          <div class="place-content">
+            <h3>Amboli Flower Gardens</h3>
+            <p class="place-location"><i class="fas fa-map-marker-alt"></i> Amboli, Maharashtra</p>
+            <p>Vibrant wildflower meadows that bloom during monsoon season, creating a colorful carpet across the hillsides.</p>
+            <div class="place-features">
+              <span class="feature-tag">Flowers</span>
+              <span class="feature-tag">Monsoon</span>
+              <span class="feature-tag">Nature Walk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card">
+          <div class="place-image">
+            <img src="temple.jpg" alt="Ancient Temple">
+          </div>
+          <div class="place-content">
+            <h3>Ancient Hill Temple</h3>
+            <p class="place-location"><i class="fas fa-map-marker-alt"></i> Amboli Hills, Maharashtra</p>
+            <p>Historic temple nestled in the hills, offering spiritual solace and stunning views of the surrounding valleys.</p>
+            <div class="place-features">
+              <span class="feature-tag">Temple</span>
+              <span class="feature-tag">Heritage</span>
+              <span class="feature-tag">Spiritual</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card">
+          <div class="place-image">
+            <img src="viewamboli.jpg" alt="Amboli Viewpoint">
+          </div>
+          <div class="place-content">
+            <h3>Amboli Viewpoint</h3>
+            <p class="place-location"><i class="fas fa-map-marker-alt"></i> Amboli, Maharashtra</p>
+            <p>Breathtaking viewpoint offering panoramic vistas of valleys, forests, and distant mountains. Best visited during sunrise or sunset.</p>
+            <div class="place-features">
+              <span class="feature-tag">Viewpoint</span>
+              <span class="feature-tag">Sunrise</span>
+              <span class="feature-tag">Photography</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card">
+          <div class="place-image">
+            <img src="hirnyakeshi.jpg" alt="Hiranyakeshi Temple">
+          </div>
+          <div class="place-content">
+            <h3>Hiranyakeshi Temple</h3>
+            <p class="place-location"><i class="fas fa-map-marker-alt"></i> Amboli, Maharashtra</p>
+            <p>Sacred temple with natural spring water, surrounded by dense forests. A perfect blend of spirituality and natural beauty.</p>
+            <div class="place-features">
+              <span class="feature-tag">Temple</span>
+              <span class="feature-tag">Spring Water</span>
+              <span class="feature-tag">Forest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Places CTA Section -->
+    <section class="places-cta">
+      <div class="places-cta-content">
+        <h2>Ready to Explore These Places?</h2>
+        <p>Discover scenic viewpoints, temples, and valleys with curated tips</p>
+        <button class="places-cta-button">
+          <i class="fas fa-compass"></i>
+          Plan Your Journey
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Places Content (Hidden by default) -->
+  <div id="placesContent" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow-y: auto; z-index: 1000; background: #fff;">
+    <!-- Places Hero Section -->
+    <section class="places-hero">
+      <div class="places-hero-content">
+        <h1 class="places-title">Discover Amazing Places</h1>
+        <p class="places-subtitle">Find curated routes and tips for unforgettable journeys</p>
+      </div>
+    </section>
+
+    <!-- Places Grid Section -->
+    <section class="places-section">
+      <div class="places-container">
+        <div class="places-grid">
+          <div class="place-card">
+            <div class="place-image">
+              <img src="Nagartaas waterfall.jpeg?v=2.0" alt="Nagartaas Waterfall" class="place-img">
+            </div>
+            <div class="place-info">
+              <h3>Nagartaas Waterfall</h3>
+              <p>A magnificent waterfall hidden in the lush Western Ghats, perfect for nature photography and peaceful meditation.</p>
+              <div class="place-features">
+                <span class="feature-tag"><i class="fas fa-camera"></i> Photography</span>
+                <span class="feature-tag"><i class="fas fa-hiking"></i> Trekking</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="place-card">
+            <div class="place-image">
+              <img src="viewamboli.jpg?v=2.0" alt="Amboli Viewpoint" class="place-img">
+            </div>
+            <div class="place-info">
+              <h3>Amboli Viewpoint</h3>
+              <p>Breathtaking panoramic views of the valley below, especially stunning during sunrise and sunset hours.</p>
+              <div class="place-features">
+                <span class="feature-tag"><i class="fas fa-mountain"></i> Scenic Views</span>
+                <span class="feature-tag"><i class="fas fa-sun"></i> Sunrise</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="place-card">
+            <div class="place-image">
+              <img src="temple.jpg?v=2.0" alt="Ancient Temple" class="place-img">
+            </div>
+            <div class="place-info">
+              <h3>Ancient Temple</h3>
+              <p>A serene temple nestled in nature, offering spiritual peace and architectural beauty from centuries past.</p>
+              <div class="place-features">
+                <span class="feature-tag"><i class="fas fa-pray"></i> Spiritual</span>
+                <span class="feature-tag"><i class="fas fa-history"></i> Heritage</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="place-card">
+            <div class="place-image">
+              <img src="ghatamboli.jpg?v=2.0" alt="Amboli Ghat" class="place-img">
+            </div>
+            <div class="place-info">
+              <h3>Amboli Ghat</h3>
+              <p>Winding mountain roads through misty forests, offering an adventurous drive with spectacular scenery.</p>
+              <div class="place-features">
+                <span class="feature-tag"><i class="fas fa-road"></i> Scenic Drive</span>
+                <span class="feature-tag"><i class="fas fa-tree"></i> Forest</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="place-card">
+            <div class="place-image">
+              <img src="kavlesaad.jpg?v=2.0" alt="Kavlesaad Point" class="place-img">
+            </div>
+            <div class="place-info">
+              <h3>Kavlesaad Point</h3>
+              <p>A scenic viewpoint offering panoramic vistas of the surrounding valleys and hills, perfect for sunset viewing.</p>
+              <div class="place-features">
+                <span class="feature-tag"><i class="fas fa-eye"></i> Viewpoint</span>
+                <span class="feature-tag"><i class="fas fa-sunset"></i> Sunset</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="place-card">
+            <div class="place-image">
+              <img src="hirnyakeshi.jpg?v=2.0" alt="Hirnyakeshi Temple" class="place-img">
+            </div>
+            <div class="place-info">
+              <h3>Hirnyakeshi Temple</h3>
+              <p>An ancient cave temple dedicated to Lord Shiva, featuring natural rock formations and spiritual significance.</p>
+              <div class="place-features">
+                <span class="feature-tag"><i class="fas fa-mountain"></i> Cave Temple</span>
+                <span class="feature-tag"><i class="fas fa-om"></i> Spiritual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Reusable Partial Overlay (for Places, Hidden Waterfalls, Contact) -->
+  <div id="partialOverlay" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow-y: auto; z-index: 1200; background: #fff; padding-top: 70px;">
+    <button onclick="closePartial()" style="position: fixed; top: 20px; right: 20px; z-index: 2001; background: rgba(42, 153, 49, 0.9); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">&times;</button>
+    <iframe id="partialFrame" title="Section" style="width:100%; min-height: 90vh; border: 0; display: block;"></iframe>
+  </div>
+
+  <!-- Hidden Waterfalls Content (Hidden by default) -->
+  <div id="hiddenWaterfallsContent" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow-y: auto; z-index: 900; background: #fff;">
+    <!-- Close Button -->
+    <button onclick="closeHiddenWaterfalls()" style="position: fixed; top: 20px; right: 20px; z-index: 1001; background: rgba(42, 153, 49, 0.9); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">&times;</button>
+
+    <!-- Hero Photo -->
+    <section class="hw-hero">
+      <img src="hiryankeshihiddenwaterfall.jpg" alt="Hidden Waterfall" class="hw-hero-img">
+    </section>
+
+    <!-- Hidden Waterfalls Header -->
+    <section class="hw-hero-header">
+      <div class="hw-hero-inner">
+        <h1 class="hw-hero-title">Hidden Waterfalls</h1>
+        <p class="hw-hero-subtitle">Explore the hidden gems of Amboli Hill Station</p>
+      </div>
+    </section>
+
+    <!-- Six Hidden Waterfalls Entries -->
+    <!-- 1. Hiranyakeshi Hidden Waterfall -->
+    <section class="hw-title-row">
+      <h1 class="hw-title">Hiranyakeshi Waterfall</h1>
+      <button class="hw-book-btn" data-waterfall="Hiranyakeshi Hidden Waterfall"><i class="fas fa-map-signs"></i> Book Guide</button>
+    </section>
+    <section class="hw-gallery">
+      <div class="hw-media-grid">
+        <div class="hw-media-card"><img src="hirnyakeshi.jpg" alt="Hiranyakeshi Water" /></div>
+        <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="hirnyakeshiwaterfall.mp4" type="video/mp4"></video></div>
+      </div>
+    </section>
+    <!-- 2. Nagartaas Waterfall -->
+    <section class="hw-title-row">
+      <h1 class="hw-title">Nagartaas Waterfall</h1>
+      <button class="hw-book-btn" data-waterfall="Nagartaas Waterfall"><i class="fas fa-map-signs"></i> Book Guide</button>
+    </section>
+    <section class="hw-gallery">
+      <div class="hw-media-grid">
+        <div class="hw-media-card"><img src="Nagartaas waterfall.jpeg" alt="Nagartaas" /></div>
+        <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="waterfall.mp4" type="video/mp4"></video></div>
+      </div>
+    </section>
+
+    <!-- 3. Amboli Ghat Falls -->
+    <section class="hw-title-row">
+      <h1 class="hw-title">Amboli Ghat Falls</h1>
+      <button class="hw-book-btn" data-waterfall="Amboli Ghat Falls"><i class="fas fa-map-signs"></i> Book Guide</button>
+    </section>
+    <section class="hw-gallery">
+      <div class="hw-media-grid">
+        <div class="hw-media-card"><img src="ghatamboli.jpg" alt="Amboli Ghat" /></div>
+        <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="nature.mp4" type="video/mp4"></video></div>
+      </div>
+    </section>
+
+    <!-- 4. Kavlesaad Hidden Point Falls -->
+    <section class="hw-title-row">
+      <h1 class="hw-title">Kavlesaad Hidden Point Falls</h1>
+      <button class="hw-book-btn" data-waterfall="Kavlesaad Hidden Point Falls"><i class="fas fa-map-signs"></i> Book Guide</button>
+    </section>
+    <section class="hw-gallery">
+      <div class="hw-media-grid">
+        <div class="hw-media-card"><img src="kavlesaad.jpg" alt="Kavlesaad" /></div>
+        <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="waterfall_OlgWcFXv.mp4" type="video/mp4"></video></div>
+      </div>
+    </section>
+
+    <!-- 5. Main Amboli Fall -->
+    <section class="hw-title-row">
+      <h1 class="hw-title">Main Amboli Fall</h1>
+      <button class="hw-book-btn" data-waterfall="Main Amboli Fall"><i class="fas fa-map-signs"></i> Book Guide</button>
+    </section>
+    <section class="hw-gallery">
+      <div class="hw-media-grid">
+        <div class="hw-media-card"><img src="ambolimainwaterfall.jpg" alt="Main Amboli Waterfall" /></div>
+        <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="waterfall.mp4" type="video/mp4"></video></div>
+      </div>
+    </section>
+
+    <!-- 6. Hidden Forest Cascade -->
+    <section class="hw-title-row">
+      <h1 class="hw-title">Hidden Forest Cascade</h1>
+      <button class="hw-book-btn" data-waterfall="Hidden Forest Cascade"><i class="fas fa-map-signs"></i> Book Guide</button>
+    </section>
+    <section class="hw-gallery">
+      <div class="hw-media-grid">
+        <div class="hw-media-card"><img src="diimage.jpg" alt="Forest Stream" /></div>
+        <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="nature.mp4" type="video/mp4"></video></div>
+      </div>
+    </section>
+    
+    <!-- Hidden Waterfalls CTA (moved sentence from Places CTA) -->
+    <section class="places-cta">
+      <div class="places-cta-content">
+        <h2>Ready to Explore Hidden Waterfalls?</h2>
+        <p>Join us on guided tours to discover these amazing destinations</p>
+        <button class="places-cta-button">
+          <i class="fas fa-compass"></i>
+          Book a Guide
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Booking Form Modal -->
+  <div id="bookingModal" class="booking-modal" style="display:none;">
+    <div class="booking-modal-content">
+      <span class="booking-close" onclick="closeBooking()">&times;</span>
+      <h2>Book a Guide</h2>
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Waterfall</label>
+            <input type="text" id="bookingWaterfall" name="waterfall" readonly>
+          </div>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="bookingName" name="fullName" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="bookingEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="bookingPhone" name="phone" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="bookingDate" name="date" required>
+          </div>
+          <div class="form-group">
+            <label>People</label>
+            <input type="number" id="bookingPeople" name="persons" min="1" value="1" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="bookingMessage" name="message" rows="4" placeholder="Any special requests..."></textarea>
+        </div>
+        <div id="bookingStatus" style="display: none; margin: 15px 0; padding: 10px; border-radius: 4px;"></div>
+        <button type="submit" class="hw-book-btn" style="margin-top:12px;">
+          <i class="fas fa-check"></i> Submit Booking
+        </button>
+    </div>
+  </div>
+
+  <!-- Contact Content (Hidden by default) -->
+  <div id="contactContent" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow-y: auto; z-index: 1000; background: #fff;">
+    <!-- Close Button -->
+    <button onclick="closeContact()" style="position: fixed; top: 20px; right: 20px; z-index: 1001; background: rgba(42, 153, 49, 0.9); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">&times;</button>
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+      <div class="contact-hero-content">
+        <h1 class="contact-title">Contact Us</h1>
+        <p class="contact-subtitle">Get in touch with our team for your next adventure</p>
+      </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="contact-info-grid">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <h3>Aryan Gawade</h3>
+            <p class="contact-role">Founder & Lead Guide</p>
+            <div class="contact-details">
+              <p><i class="fas fa-envelope"></i> agawade798@gmail.com</p>
+              <p><i class="fas fa-phone"></i> +91 9403246362</p>
+              <p><i class="fab fa-linkedin"></i> linkedin.com/in/aryanagawade</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <h3>Vinayak Natlekar</h3>
+            <p class="contact-role">Nature Photographer</p>
+            <div class="contact-details">
+              <p><i class="fas fa-envelope"></i> vinayaknatlekar18@gmail.com</p>
+              <p><i class="fas fa-phone"></i> +91 7588269873</p>
+              <p><i class="fab fa-instagram"></i> @amboli_hills</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <h3>Bhavesh Gawade</h3>
+            <p class="contact-role">Adventure Coordinator</p>
+            <div class="contact-details">
+              <p><i class="fas fa-envelope"></i> bgawade@.com</p>
+              <p><i class="fas fa-phone"></i> +91 8275447714</p>
+              <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 76543 21098</p>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Location Section -->
+        <div class="location-section">
+          <h2>Visit Us</h2>
+          <div class="location-info">
+            <div class="location-details">
+              <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+              <p>Amboli Hill Station<br>
+              Sindhudurg District<br>
+              Maharashtra, India - 416602</p>
+            </div>
+            <div class="location-hours">
+              <h3><i class="fas fa-clock"></i> Operating Hours</h3>
+              <p>Monday - Sunday: 6:00 AM - 8:00 PM<br>
+              Best time to visit: June - October</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- JavaScript for Video Switch and Modal -->
+    <script>
+      // Global helper to get elements fresh each call
+      function _ui() {
+        return {
+          mainContent: document.querySelector('.content'),
+          bgVideo: document.getElementById('bgVideo'),
+          ctaButton: document.querySelector('.cta'),
+          aboutContent: document.getElementById('aboutContent'),
+          placesContent: document.getElementById('placesContent'),
+          contactContent: document.getElementById('contactContent'),
+          hiddenWFContent: document.getElementById('hiddenWaterfallsContent'),
+          partialOverlay: document.getElementById('partialOverlay'),
+          partialFrame: document.getElementById('partialFrame')
+        };
+      }
+
+      // ============ Global overlay functions (work with inline onclick) ==========
+      window.showHiddenWaterfalls = function() {
+        const { mainContent, bgVideo, ctaButton, aboutContent, placesContent, contactContent, hiddenWFContent } = _ui();
+        if (mainContent) mainContent.style.display = 'none';
+        if (bgVideo) bgVideo.style.display = 'none';
+        if (ctaButton) ctaButton.style.display = 'none';
+        if (aboutContent) aboutContent.style.display = 'none';
+        if (placesContent) placesContent.style.display = 'none';
+        if (contactContent) contactContent.style.display = 'none';
+        if (hiddenWFContent) hiddenWFContent.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const hwLink = Array.from(document.querySelectorAll('.nav-items')).find(l => l.textContent.trim() === 'Hidden Waterfalls');
+        if (hwLink) hwLink.classList.add('active');
+      }
+
+      window.closeHiddenWaterfalls = function() {
+        const { mainContent, bgVideo, ctaButton, hiddenWFContent } = _ui();
+        if (hiddenWFContent) hiddenWFContent.style.display = 'none';
+        if (mainContent) mainContent.style.display = 'block';
+        if (bgVideo) bgVideo.style.display = 'block';
+        if (ctaButton) ctaButton.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const homeLink = document.querySelector('a[href="project.html"]');
+        if (homeLink) homeLink.classList.add('active');
+      }
+
+      window.showAbout = function() {
+        const { mainContent, bgVideo, ctaButton, aboutContent, placesContent, contactContent, hiddenWFContent } = _ui();
+        if (mainContent) mainContent.style.display = 'none';
+        if (bgVideo) bgVideo.style.display = 'none';
+        if (ctaButton) ctaButton.style.display = 'none';
+        if (placesContent) placesContent.style.display = 'none';
+        if (contactContent) contactContent.style.display = 'none';
+        if (hiddenWFContent) hiddenWFContent.style.display = 'none';
+        if (aboutContent) aboutContent.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const aboutLink = Array.from(document.querySelectorAll('.nav-items')).find(l => l.textContent.trim() === 'About');
+        if (aboutLink) aboutLink.classList.add('active');
+      }
+
+      window.closeAbout = function() {
+        const { mainContent, bgVideo, ctaButton, aboutContent } = _ui();
+        if (aboutContent) aboutContent.style.display = 'none';
+        if (mainContent) mainContent.style.display = 'block';
+        if (bgVideo) bgVideo.style.display = 'block';
+        if (ctaButton) ctaButton.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const homeLink = document.querySelector('a[href="project.html"]');
+        if (homeLink) homeLink.classList.add('active');
+      }
+
+      window.showPlaces = function() {
+        const { mainContent, bgVideo, ctaButton, aboutContent, contactContent, hiddenWFContent, placesContent } = _ui();
+        if (mainContent) mainContent.style.display = 'none';
+        if (bgVideo) bgVideo.style.display = 'none';
+        if (ctaButton) ctaButton.style.display = 'none';
+        if (aboutContent) aboutContent.style.display = 'none';
+        if (contactContent) contactContent.style.display = 'none';
+        if (hiddenWFContent) hiddenWFContent.style.display = 'none';
+        if (placesContent) placesContent.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const placeLink = document.querySelector('a[onclick="showPlaces()"]');
+        if (placeLink) placeLink.classList.add('active');
+      }
+
+      window.closePlaces = function() {
+        const { mainContent, bgVideo, ctaButton, placesContent } = _ui();
+        if (placesContent) placesContent.style.display = 'none';
+        if (mainContent) mainContent.style.display = 'block';
+        if (bgVideo) bgVideo.style.display = 'block';
+        if (ctaButton) ctaButton.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const homeLink = document.querySelector('a[href="project.html"]');
+        if (homeLink) homeLink.classList.add('active');
+      }
+
+      // Show Contact overlay
+      window.showContact = function() {
+        const { mainContent, bgVideo, ctaButton, aboutContent, placesContent, contactContent, hiddenWFContent } = _ui();
+        if (mainContent) mainContent.style.display = 'none';
+        if (bgVideo) bgVideo.style.display = 'none';
+        if (ctaButton) ctaButton.style.display = 'none';
+        if (aboutContent) aboutContent.style.display = 'none';
+        if (placesContent) placesContent.style.display = 'none';
+        if (hiddenWFContent) hiddenWFContent.style.display = 'none';
+        if (contactContent) contactContent.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const contactLinkEl = Array.from(document.querySelectorAll('.nav-items')).find(l => l.textContent.trim() === 'Contact');
+        if (contactLinkEl) contactLinkEl.classList.add('active');
+      }
+
+      window.closeContact = function() {
+        const { mainContent, bgVideo, ctaButton, contactContent } = _ui();
+        if (contactContent) contactContent.style.display = 'none';
+        if (mainContent) mainContent.style.display = 'block';
+        if (bgVideo) bgVideo.style.display = 'block';
+        if (ctaButton) ctaButton.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const homeLink = document.querySelector('a[href="project.html"]');
+        if (homeLink) homeLink.classList.add('active');
+      }
+
+      // ====== Dynamic partial loader ======
+      async function loadPartial(url, activeText, hash) {
+        const { mainContent, bgVideo, ctaButton, aboutContent, placesContent, contactContent, hiddenWFContent, partialOverlay, partialFrame } = _ui();
+        // Hide everything else
+        if (mainContent) mainContent.style.display = 'none';
+        if (bgVideo) bgVideo.style.display = 'none';
+        if (ctaButton) ctaButton.style.display = 'none';
+        if (aboutContent) aboutContent.style.display = 'none';
+        if (placesContent) placesContent.style.display = 'none';
+        if (contactContent) contactContent.style.display = 'none';
+        if (hiddenWFContent) hiddenWFContent.style.display = 'none';
+
+        // Load via iframe (works for file://)
+        if (partialFrame) {
+          partialFrame.src = url + '?t=' + Date.now();
+        }
+        if (partialOverlay) partialOverlay.style.display = 'block';
+        // Set active nav
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const linkEl = Array.from(document.querySelectorAll('.nav-items')).find(l => l.textContent.trim() === activeText);
+        if (linkEl) linkEl.classList.add('active');
+        if (hash) history.replaceState(null, '', hash);
+      }
+
+      window.loadPlaces = function() { loadPartial('partials/places.html', 'Places', '#places'); }
+      window.loadHiddenWaterfalls = function() { loadPartial('partials/hidden-waterfalls.html', 'Hidden Waterfalls', '#hidden-waterfalls'); }
+window.loadBookGuide = function() { loadPartial('partials/bookguide.html', 'BookGuide', '#bookguide'); }
+      window.loadContact = function() { loadPartial('partials/contact.html', 'Contact', '#contact'); }
+      window.loadReview = function() { loadPartial('partials/review.html', 'Review', '#review'); }
+
+      // Bridge: allow iframes (e.g., Hidden Waterfalls) to open BookGuide and preselect a waterfall
+      window.addEventListener('message', function(event) {
+        const data = event && event.data;
+        if (!data || !data.type) return;
+        if (data.type === 'OPEN_BOOK_GUIDE') {
+          const wfName = (data.waterfall || '').toLowerCase();
+          // Open BookGuide overlay
+          loadBookGuide();
+          const frame = document.getElementById('partialFrame');
+          if (!frame) return;
+          const onLoad = function() {
+            try {
+              const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+              if (!doc) return;
+              if (wfName) {
+                const inputs = doc.querySelectorAll('input[name="waterfalls"]');
+                inputs.forEach(inp => {
+                  if (inp.value && inp.value.toLowerCase().includes(wfName)) {
+                    inp.checked = true;
+                    // Dispatch change so the iframe updates fee/summary
+                    inp.dispatchEvent(new Event('change', { bubbles: true }));
+                  }
+                });
+              }
+            } catch (e) { /* ignore cross-origin issues */ }
+          };
+          frame.addEventListener('load', onLoad, { once: true });
+        } else if (data.type === 'CLOSE_PARTIAL') {
+          closePartial();
+        }
+      });
+
+      window.closePartial = function() {
+        const { mainContent, bgVideo, ctaButton, partialOverlay, partialFrame } = _ui();
+        if (partialOverlay) partialOverlay.style.display = 'none';
+        if (partialFrame) partialFrame.src = 'about:blank';
+        if (mainContent) mainContent.style.display = 'block';
+        if (bgVideo) bgVideo.style.display = 'block';
+        if (ctaButton) ctaButton.style.display = 'block';
+        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('active'));
+        const homeLink = document.querySelector('a[href="project.html"]');
+        if (homeLink) homeLink.classList.add('active');
+        history.replaceState(null, '', ' ');
+      }
+
+      // ================= End global functions =================
+
+      document.addEventListener("DOMContentLoaded", function() {
+      
+      const videoList = ["amboli_HSjfU05O.mp4", "waterfall_OlgWcFXv.mp4", "nature.mp4"];
+      let currentIndex = 0;
+
+      // =====================
+      // Booking Modal Handlers
+      // =====================
+      const bookingModal = document.getElementById('bookingModal');
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingWaterfall = document.getElementById('bookingWaterfall');
+
+      // Delegate click events for all Book Guide buttons
+      document.addEventListener('click', function(e) {
+        const btn = e.target.closest('.hw-book-btn');
+        if (!btn) return;
+        const wfName = btn.getAttribute('data-waterfall') || 'Hidden Waterfall';
+        bookingWaterfall.value = wfName;
+        openBooking();
+      });
+
+      window.openBooking = function() {
+        if (bookingModal) bookingModal.style.display = 'flex';
+      }
+
+
+      window.closeBooking = function() {
+        if (bookingModal) bookingModal.style.display = 'none';
+      }
+
+      // Close modal when clicking outside content
+      if (bookingModal) {
+        bookingModal.addEventListener('click', function(e) {
+          if (e.target === bookingModal) {
+            closeBooking();
+          }
+        });
+      }
+
+      
+
+      // Enhanced form submission handler
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          // Show loading state
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalBtnText = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+          
+          // Show loading message
+          let statusMessage = document.getElementById('bookingStatus');
+          statusMessage.style.display = 'block';
+          statusMessage.className = 'alert alert-info';
+          statusMessage.innerHTML = 'Processing your booking request...';
+          
+          try {
+            // Get form data
+            const formData = {
+              fullName: document.getElementById('bookingName').value.trim(),
+              email: document.getElementById('bookingEmail').value.trim(),
+              phone: document.getElementById('bookingPhone').value.trim(),
+              date: document.getElementById('bookingDate').value,
+              persons: parseInt(document.getElementById('bookingPeople').value) || 1,
+              message: document.getElementById('bookingMessage').value.trim(),
+              waterfall: document.getElementById('bookingWaterfall').value || 'Not specified',
+              paymentMethod: 'offline' // Default payment method
+            };
+            
+            console.log('Submitting booking data:', formData);
+            
+            // Send data to server
+            const response = await fetch('/AmbolihillStation/save_booking.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+              },
+              body: JSON.stringify(formData)
+            });
+            
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            console.log('Server response:', result);
+            
+            if (result.success === false) {
+              throw new Error(result.message || 'Failed to process booking');
+            }
+            
+            // Show success message
+            statusMessage.className = 'alert alert-success';
+            statusMessage.innerHTML = `
+              <h4>Booking Successful!</h4>
+              <p>${result.message || 'Your booking has been confirmed.'}</p>
+              <p>Booking ID: <strong>${result.bookingId || 'N/A'}</strong></p>
+            `;
+            
+            // Reset form
+            this.reset();
+            
+            // Close modal after 3 seconds
+            setTimeout(() => {
+              closeBooking();
+              // Show success message on the page
+              const mainContent = document.querySelector('.content') || document.body;
+              const successAlert = document.createElement('div');
+              successAlert.className = 'alert alert-success';
+              successAlert.style.margin = '20px';
+              successAlert.style.padding = '15px';
+              successAlert.style.borderRadius = '5px';
+              successAlert.innerHTML = `
+                <h4>Booking Confirmed!</h4>
+                <p>Thank you for booking with us. Your booking ID is <strong>${result.bookingId || 'N/A'}</strong>.</p>
+              `;
+              mainContent.prepend(successAlert);
+              
+              // Scroll to success message
+              successAlert.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              
+              // Remove success message after 10 seconds
+              setTimeout(() => {
+                successAlert.remove();
+              }, 10000);
+            }, 2000);
+            
+          } catch (error) {
+            console.error('Booking error:', error);
+            
+            // Show error message
+            const errorMessage = error.message.includes('Failed to fetch') 
+              ? 'Unable to connect to the server. Please check your internet connection and try again.'
+              : error.message;
+            
+            statusMessage.className = 'alert alert-danger';
+            statusMessage.innerHTML = `
+              <h4>Booking Failed</h4>
+              <p>${errorMessage || 'Failed to process your booking. Please try again.'}</p>
+            `;
+            
+            // Scroll to error message
+            statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+          } finally {
+            // Reset button state
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+          }
+        });
+      }
+
+      document.getElementById("nextVideoBtn").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % videoList.length;
+        const video = document.getElementById("bgVideo");
+        while (video.firstChild) {
+          video.removeChild(video.firstChild);
+        }
+        const source = document.createElement("source");
+        source.src = videoList[currentIndex];
+        source.type = "video/mp4";
+        video.appendChild(source);
+        video.load();
+        video.play();
+      });
+
+      window.openModal = function() {
+        document.getElementById("exploreModal").style.display = "block";
+      }
+
+      // Hidden Waterfalls handled by global functions above
+
+      // Handle hash-based navigation on load
+      if (window.location.hash === '#hidden-waterfalls') {
+        showHiddenWaterfalls();
+      }
+
+      window.closeModal = function() {
+        document.getElementById("exploreModal").style.display = "none";
+      }
+
+      // About overlay handled by global functions above
+
+      // Home link functionality
+      const homeLink = document.querySelector('a[href="project.html"]');
+      if (homeLink) {
+        homeLink.addEventListener('click', handleNavClick);
+      }
+
+      // Places link functionality
+      const placesLink = document.querySelector('a[href="#places"]');
+      if (placesLink) {
+        placesLink.addEventListener('click', handleNavClick);
+      }
+
+      // Hidden Waterfalls link functionality
+      const hiddenWaterfallsLink = document.querySelector('a[href="#hidden-waterfalls"]');
+      if (hiddenWaterfallsLink) {
+        hiddenWaterfallsLink.addEventListener('click', handleNavClick);
+      }
+
+      // Contact link functionality
+      const contactLink = document.querySelector('a[href="#contact"]');
+      if (contactLink) {
+        contactLink.addEventListener('click', handleNavClick);
+      }
+
+      // Book Guide link functionality
+      const bookGuideLink = document.querySelector('a[href="#book-guide"]');
+      if (bookGuideLink) {
+        bookGuideLink.addEventListener('click', handleNavClick);
+      }
+
+      // Review link functionality
+      const reviewLink = document.querySelector('a[href="#review"]');
+      if (reviewLink) {
+        reviewLink.addEventListener('click', handleNavClick);
+      }
+
+      // Unified navigation click handler
+      function handleNavClick(e) {
+        e.preventDefault();
+        const target = e.currentTarget.getAttribute('href');
+        
+        // Close any open sections first
+        closeAllSections();
+        
+        // Handle each navigation case
+        if (target === 'project.html' || target === '#' || target === '') {
+          // Home page
+          window.history.pushState(null, '', window.location.pathname);
+          document.body.style.overflow = 'auto';
+          document.querySelector('.content').style.display = 'block';
+          document.querySelector('video.background-video').style.display = 'block';
+          document.querySelector('.cta').style.display = 'flex';
+        } else if (target === '#about') {
+          // About page
+          window.history.pushState(null, '', target);
+          showAbout();
+          document.body.style.overflow = 'hidden';
+        } else if (target === '#places') {
+          // Places page
+          window.history.pushState(null, '', target);
+          loadPartial('partials/places.html', 'Places', 'places');
+        } else if (target === '#hidden-waterfalls') {
+          // Hidden Waterfalls page
+          window.history.pushState(null, '', target);
+          loadPartial('partials/hidden-waterfalls.html', 'Hidden Waterfalls', 'hidden-waterfalls');
+        } else if (target === '#contact') {
+          // Contact page
+          window.history.pushState(null, '', target);
+          loadPartial('partials/contact.html', 'Contact', 'contact');
+        } else if (target === '#book-guide') {
+          // Book Guide page
+          window.history.pushState(null, '', target);
+          loadPartial('partials/bookguide.html', 'Book Guide', 'book-guide');
+        } else if (target === '#review') {
+          // Review page
+          window.history.pushState(null, '', target);
+          loadPartial('partials/review.html', 'Review', 'review');
+        }
+        
+        // Update active state in navigation
+        updateActiveNav(target);
+      }
+
+      // Update active state in navigation
+      function updateActiveNav(target) {
+        // Remove active class from all nav items
+        document.querySelectorAll('nav a').forEach(link => {
+          link.classList.remove('active');
+        });
+        
+        // Add active class to current nav item
+        if (target === 'project.html' || target === '#' || target === '') {
+          // Home is active by default
+          document.querySelector('a[href="project.html"]')?.classList.add('active');
+        } else {
+          document.querySelector(`a[href="${target}"]`)?.classList.add('active');
+        }
+      }
+
+      function closeAllSections() {
+        // Hide all main content sections
+        const sections = [
+          '.content',
+          'video.background-video',
+          '.cta',
+          '#aboutContent',
+          '#placesContent',
+          '#contactContent',
+          '#partialOverlay',
+          '#hiddenWaterfallsContent'
+        ];
+        
+        sections.forEach(selector => {
+          const el = document.querySelector(selector);
+          if (el) el.style.display = 'none';
+        });
+        
+        // Clear any iframe content
+        const partialFrame = document.getElementById('partialFrame');
+        if (partialFrame) {
+          partialFrame.src = 'about:blank';
+        }
+      }
+
+      // Check for hash on page load
+      window.addEventListener('load', function() {
+        if (window.location.hash === '#contact') {
+          loadContact();
+        } else if (window.location.hash === '#places') {
+          loadPlaces();
+        } else if (window.location.hash === '#hidden-waterfalls') {
+          loadHiddenWaterfalls();
+        } else if (window.location.hash === '#bookguide') {
+          loadBookGuide();
+        } else if (window.location.hash === '#about') {
+          showAbout();
+        } else if (window.location.hash === '#review') {
+          loadReview();
+        }
+      });
+      
+      // Handle browser back/forward navigation
+      window.addEventListener('popstate', function(event) {
+        const hash = window.location.hash;
+        closeAllSections();
+        
+        if (!hash || hash === '#') {
+          // Show home page
+          document.body.style.overflow = 'auto';
+          document.querySelector('.content').style.display = 'block';
+          document.querySelector('video.background-video').style.display = 'block';
+          document.querySelector('.cta').style.display = 'flex';
+          updateActiveNav('');
+        } else {
+          // Handle section pages
+          const section = hash.substring(1); // Remove the '#'
+          switch(section) {
+            case 'about':
+              showAbout();
+              document.body.style.overflow = 'hidden';
+              break;
+            case 'places':
+              loadPartial('partials/places.html', 'Places', 'places');
+              break;
+            case 'hidden-waterfalls':
+              loadPartial('partials/hidden-waterfalls.html', 'Hidden Waterfalls', 'hidden-waterfalls');
+              break;
+            case 'contact':
+              loadContact();
+              break;
+            case 'book-guide':
+              loadPartial('partials/bookguide.html', 'Book Guide', 'book-guide');
+              break;
+            case 'review':
+              loadPartial('partials/review.html', 'Review', 'review');
+              break;
+          }
+          updateActiveNav(hash);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

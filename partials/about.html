@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>About Us - ExploreScape</title>
+
+  <!-- fontawesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="about-page">
+
+  <header>
+    <nav>
+      <a href="project.html" class="nav-items">Home</a>
+      <a href="about.html" class="nav-items active">About</a>
+      <a class="nav-items" onclick="goToPlaces()">Places</a>
+      <a class="nav-items">Hidden Waterfalls</a>
+      <a class="nav-items">Booktrip</a>
+      <a class="nav-items" onclick="goToContact()">Contact</a>
+    </nav>
+  </header>
+
+  <div class="about-container">
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="hero-content">
+        <h1 class="about-title">About Amboli Hill Station</h1>
+        <p class="about-subtitle">Discover the Hidden Gems of Nature</p>
+      </div>
+      <div class="hero-image">
+        <img src="ambolimainwaterfall.jpg" alt="Nagartaas Waterfall" class="hero-img" id="heroImg">
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="our-story">
+      <div class="story-content">
+        <h2>Our Story</h2>
+        <p>Amboli Hill Station was born from a passion for discovering the untouched beauty of nature's hidden treasures. We believe that the most breathtaking experiences lie off the beaten path, waiting to be explored by adventurous souls.</p>
+        
+        <p>Our journey began in the misty hills of Amboli, where cascading waterfalls and lush greenery create a paradise for nature lovers. From there, we've expanded our mission to showcase the most spectacular hidden waterfalls and natural wonders across the region.</p>
+      </div>
+      <div class="story-images">
+        <img src="ambolifrontview.jpg" alt="Amboli Nature" class="story-img" id="storyImg1">
+        <img src="flowers of amboli.jpeg" alt="Amboli Flowers" class="story-img" id="storyImg2">
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+      <div class="mission-card">
+        <div class="mission-icon">
+          <i class="fas fa-mountain"></i>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To connect travelers with nature's most spectacular hidden gems while promoting sustainable and responsible tourism.</p>
+      </div>
+      
+      <div class="mission-card">
+        <div class="mission-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3>Our Vision</h3>
+        <p>Creating unforgettable experiences that inspire people to appreciate and protect our natural heritage for future generations.</p>
+      </div>
+      
+      <div class="mission-card">
+        <div class="mission-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3>Our Values</h3>
+        <p>Adventure, sustainability, authenticity, and respect for local communities and their natural environment.</p>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2>What Makes Us Special</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h4>Hidden Locations</h4>
+          <p>We specialize in discovering and sharing the most secluded and pristine natural locations that most travelers never find.</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h4>Expert Guides</h4>
+          <p>Our local guides have intimate knowledge of the terrain and can share fascinating stories about each location's history and ecology.</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h4>Photography Tours</h4>
+          <p>Capture stunning moments with our specialized photography tours designed for both amateur and professional photographers.</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h4>Eco-Friendly</h4>
+          <p>We're committed to sustainable tourism practices that preserve the natural beauty of these locations for future generations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <h2>Meet Our Team</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-photo">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>Aryan Gawade</h4>
+          <p class="member-role">Founder & Lead Guide</p>
+          <p>With over 10 years of experience exploring the Western Ghats, Aryan founded Amboli Hill Station to share his passion for hidden natural wonders.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i>agawade798@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 9403246362</p>
+            <p><i class="fab fa-linkedin"></i> linkedin.com/in/aryanagawade</p>
+          </div>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-photo">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>Vinayak Natlekar</h4>
+          <p class="member-role">Nature Photographer</p>
+          <p>Vinayak captures the essence of each location through his lens, helping travelers see the beauty that awaits them.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> vinayaknatlekar18@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 7588269873</p>
+            <p><i class="fab fa-instagram"></i> @amboli_hills</p>
+          </div>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-photo">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>Bhavesh Gawade</h4>
+          <p class="member-role">Adventure Coordinator</p>
+          <p>Bhavesh ensures every trip is safe, well-planned, and filled with unforgettable moments of discovery.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> bgawade@.com</p>
+            <p><i class="fas fa-phone"></i> +91 8275447714</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 76543 21098</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CTA Section -->
+    <section class="about-cta">
+      <div class="cta-content">
+        <h2>Ready to Explore?</h2>
+        <p>Join us on an unforgettable journey to discover nature's hidden masterpieces</p>
+        <button class="cta-button">
+          Start Your Adventure
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+  
+  <script>
+    // Force current images on every page load/navigation
+    function forceCurrentImages() {
+      const timestamp = new Date().getTime();
+      
+      // Update hero image
+      const heroImg = document.getElementById('heroImg');
+      if (heroImg) {
+        heroImg.src = 'ambolimainwaterfall.jpg?t=' + timestamp;
+      }
+      
+      // Update story images
+      const storyImg1 = document.getElementById('storyImg1');
+      if (storyImg1) {
+        storyImg1.src = 'ambolifrontview.jpg?t=' + timestamp;
+      }
+      
+      const storyImg2 = document.getElementById('storyImg2');
+      if (storyImg2) {
+        storyImg2.src = 'flowers of amboli.jpeg?t=' + timestamp;
+      }
+    }
+    
+    // Run on page load
+    document.addEventListener('DOMContentLoaded', forceCurrentImages);
+    window.addEventListener('load', forceCurrentImages);
+    window.addEventListener('pageshow', forceCurrentImages);
+    window.addEventListener('focus', forceCurrentImages);
+    
+    function goToPlaces() {
+      sessionStorage.setItem('aboutScrollPosition', window.pageYOffset);
+      window.location.href = 'project.html#places';
+    }
+    
+    function goToContact() {
+      sessionStorage.setItem('aboutScrollPosition', window.pageYOffset);
+      window.location.href = 'project.html#contact';
+    }
+    
+    // Restore scroll position
+    window.addEventListener('load', function() {
+      const savedPosition = sessionStorage.getItem('aboutScrollPosition');
+      if (savedPosition) {
+        setTimeout(() => {
+          window.scrollTo(0, parseInt(savedPosition));
+          sessionStorage.removeItem('aboutScrollPosition');
+        }, 100);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .rv-hero { background: linear-gradient(135deg, #2a9931, #16423c); color: #fff; padding: 48px 5%; text-align:center; }
+    .rv-hero h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    .rv-hero p { width: 100%; opacity: .95; }
+
+    .rv-wrap { max-width: 1000px; margin: 0 auto; padding: 28px 5% 64px; }
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.12); padding: 22px; margin-bottom: 22px; }
+    .card h2 { font-size: 1.3rem; color: #2c3e50; margin-bottom: 14px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-item { display: flex; flex-direction: column; gap: 6px; }
+    .form-item label { color: #2c3e50; font-weight: 600; }
+    .form-item input, .form-item textarea { border: 2px solid #e9ecef; border-radius: 10px; padding: 10px; font-size: 14px; }
+    .form-item textarea { min-height: 120px; resize: vertical; }
+
+    .rating { display: flex; gap: 8px; align-items: center; }
+    .rating .star { font-size: 22px; color: #ccc; cursor: pointer; transition: color .2s; }
+    .rating .star.filled { color: #f5a524; }
+
+    .btn-primary { background: linear-gradient(135deg, #2a9931, #16423c); color: #fff; border: none; padding: 12px 20px; border-radius: 999px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+
+    .rv-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .rv { border: 1px solid #e9ecef; border-radius: 12px; padding: 14px; }
+    .rv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .rv-name { font-weight: 700; color: #2c3e50; }
+    .rv-stars { color: #f5a524; }
+    .rv-msg { color: #444; line-height: 1.6; }
+
+    @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="plain-page">
+  <section class="rv-hero">
+    <h1>Share Your Review</h1>
+    <p>Tell us what you think about our places, hidden waterfalls, and guiding experience.</p>
+  </section>
+
+  <div class="rv-wrap">
+    <div class="card">
+      <h2>Write a Review</h2>
+      <div class="form-grid">
+        <div class="form-item">
+          <label for="rvName">Full Name</label>
+          <input type="text" id="rvName" placeholder="Your full name" />
+        </div>
+        <div class="form-item">
+          <label for="rvEmail">Email (optional)</label>
+          <input type="email" id="rvEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-item" style="grid-column: 1 / -1;">
+          <label>Rating</label>
+          <div class="rating" id="rvRating">
+            <i class="fas fa-star star" data-v="1"></i>
+            <i class="fas fa-star star" data-v="2"></i>
+            <i class="fas fa-star star" data-v="3"></i>
+            <i class="fas fa-star star" data-v="4"></i>
+            <i class="fas fa-star star" data-v="5"></i>
+          </div>
+        </div>
+        <div class="form-item" style="grid-column: 1 / -1;">
+          <label for="rvMessage">Message</label>
+          <textarea id="rvMessage" placeholder="Your feedback helps us improve..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top: 12px; display:flex; gap:10px;">
+        <button class="btn-primary" id="rvSubmit"><i class="fas fa-paper-plane"></i> Submit Review</button>
+        <button class="btn-primary" id="rvClear" style="background: #6c757d;">Clear All</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Reviews</h2>
+      <div class="rv-list" id="rvList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Simple review store in localStorage
+    const LS_KEY = 'amboli_reviews_v1';
+    const nameEl = document.getElementById('rvName');
+    const emailEl = document.getElementById('rvEmail');
+    const msgEl = document.getElementById('rvMessage');
+    const ratingEl = document.getElementById('rvRating');
+    const listEl = document.getElementById('rvList');
+    const submitBtn = document.getElementById('rvSubmit');
+    const clearBtn = document.getElementById('rvClear');
+
+    let currentRating = 0;
+
+    function loadReviews() {
+      listEl.innerHTML = '';
+      const arr = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+      if (!arr.length) {
+        listEl.innerHTML = '<div style="color:#666;">No reviews yet. Be the first to share!</div>';
+        return;
+      }
+      arr.slice().reverse().forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'rv';
+        const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+        item.innerHTML = `
+          <div class="rv-head">
+            <div class="rv-name">${r.name || 'Anonymous'}</div>
+            <div class="rv-stars">${stars}</div>
+          </div>
+          <div class="rv-msg">${(r.message || '').replace(/</g,'&lt;')}</div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    ratingEl.addEventListener('click', (e) => {
+      const star = e.target.closest('.star');
+      if (!star) return;
+      currentRating = parseInt(star.dataset.v, 10) || 0;
+      ratingEl.querySelectorAll('.star').forEach(s => {
+        s.classList.toggle('filled', parseInt(s.dataset.v,10) <= currentRating);
+      });
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const name = (nameEl.value || '').trim();
+      const email = (emailEl.value || '').trim();
+      const message = (msgEl.value || '').trim();
+      if (!name) return alert('Please enter your full name.');
+      if (!message) return alert('Please write a review message.');
+      if (!currentRating) return alert('Please select a rating.');
+      if (email && !/^([^\s@]+)@([^\s@]+)\.[^\s@]+$/.test(email)) return alert('Please enter a valid email or leave it blank.');
+
+      const arr = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+      arr.push({ name, email, message, rating: currentRating, ts: Date.now() });
+      localStorage.setItem(LS_KEY, JSON.stringify(arr));
+
+      nameEl.value = '';
+      emailEl.value = '';
+      msgEl.value = '';
+      currentRating = 0;
+      ratingEl.querySelectorAll('.star').forEach(s => s.classList.remove('filled'));
+      loadReviews();
+      alert('Thank you! Your review has been submitted.');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('Clear all saved reviews on this device?')) return;
+      localStorage.removeItem(LS_KEY);
+      loadReviews();
+    });
+
+    // Initial
+    loadReviews();
+  </script>
+</body>
+</html>

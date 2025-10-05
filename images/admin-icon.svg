@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="20" cy="20" r="19" fill="#2a9931" opacity="0.9"/>
+  
+  <!-- Shield with checkmark -->
+  <path d="M20 4L26 7V12.5C26 16.5 23.5 23.5 20 26C16.5 23.5 14 16.5 14 12.5V7L20 4Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 19L18 22L25 15" stroke="#2a9931" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Hover state (hidden by default) -->
+  <style>
+    .admin-icon-text { display: none; }
+    a:hover .admin-icon-text { display: block; }
+    a:hover .admin-icon-shield { display: none; }
+  </style>
+  
+  <!-- Text that appears on hover -->
+  <g class="admin-icon-text">
+    <rect x="5" y="5" width="30" height="30" rx="15" fill="#2a9931"/>
+    <text x="20" y="24" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle">ADMIN</text>
+    <text x="20" y="35" font-family="Arial, sans-serif" font-size="8" fill="white" text-anchor="middle">LOGIN</text>
+  </g>
+</svg>

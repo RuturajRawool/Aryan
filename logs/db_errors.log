@@ -1,0 +1,19 @@
+[29-Sep-2025 18:28:26 Europe/Berlin] Test booking data: Array
+(
+    [full_name] => Test User
+    [email] => test@example.com
+    [phone] => 1234567890
+    [date] => 2025-09-29
+    [persons] => 2
+    [message] => This is a test booking
+    [payment_method] => offline
+    [time_slot] => 10:00 AM
+    [waterfalls] => Array
+        (
+            [0] => 1
+            [1] => 2
+        )
+
+)
+
+[29-Sep-2025 18:28:26 Europe/Berlin] Error in test_booking.php: Table 'amboli_booking.booking_waterfalls' doesn't exist

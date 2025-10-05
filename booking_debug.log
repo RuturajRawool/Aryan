@@ -1,0 +1,68 @@
+2025-09-29 16:32:27 - Received data: Array
+(
+    [waterfalls] => Array
+        (
+            [0] => Hiranyakeshi
+        )
+
+    [fullName] => Aryan Gawade
+    [payment] => offline
+    [persons] => 1
+    [email] => gawadearyan267@gmail.com
+    [phone] => 9011923019
+    [tourDate] => 2025-10-10
+    [slot] => 1:00 PM
+    [waterfalls_json] => ["Hiranyakeshi"]
+)
+
+2025-09-29 16:46:47 - Received data: Array
+(
+    [waterfalls] => Array
+        (
+            [0] => Hiranyakeshi
+        )
+
+    [fullName] => Aryan Gawade
+    [payment] => offline
+    [persons] => 1
+    [email] => gawadearyan267@gmail.com
+    [phone] => +919011923019
+    [tourDate] => 2025-10-08
+    [slot] => 2:00 PM
+    [waterfalls_json] => ["Hiranyakeshi"]
+)
+
+2025-09-29 16:52:24 - Received data: Array
+(
+    [waterfalls] => Array
+        (
+            [0] => Hiranyakeshi
+        )
+
+    [fullName] => Aryan Gawade
+    [payment] => offline
+    [persons] => 1
+    [email] => gawadearyan267@gmail.com
+    [phone] => 9011923019
+    [tourDate] => 2025-10-09
+    [slot] => 1:00 PM
+    [waterfalls_json] => ["Hiranyakeshi"]
+)
+
+2025-09-29 16:59:58 - Received data: Array
+(
+    [waterfalls] => Array
+        (
+            [0] => Hiranyakeshi
+        )
+
+    [fullName] => Aryan Gawade
+    [payment] => offline
+    [persons] => 1
+    [email] => gawadearyan267@gmail.com
+    [phone] => +919011923019
+    [tourDate] => 2025-09-30
+    [slot] => 2:00 PM
+    [waterfalls_json] => ["Hiranyakeshi"]
+)
+

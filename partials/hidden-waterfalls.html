@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hidden Waterfalls</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Hidden Waterfalls Page Styles */
+    .hw-hero {
+      background: linear-gradient(135deg, rgba(42, 153, 49, 0.6), rgba(22, 66, 60, 0.6)), url('../ambolifrontview.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    
+    .hw-hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+      z-index: 1;
+    }
+    
+    .hw-hero-title {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hw-hero-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Section title with fixed position */
+    .hw-title-row {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 1.4rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid #f0f0f0;
+      transition: all 0.3s ease;
+    }
+    
+    .hw-title-row:hover {
+      background: rgba(255, 255, 255, 1);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .hw-book-btn {
+      background: #16423c;
+      color: white;
+      border: 2px solid #16423c;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .hw-book-btn:hover {
+      background: #0f2f2a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .hw-title {
+      margin: 0;
+      color: #000;
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+      padding: 0 0 12px 0;
+      font-family: 'Poppins', sans-serif;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    .hw-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #000, #555);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    
+    .hw-title-row:hover .hw-title::after {
+      width: 100px;
+    }
+
+    /* In-iframe Back button */
+    .hw-backbar { position: sticky; top: 0; z-index: 3; background: rgba(255,255,255,0.8); backdrop-filter: blur(6px); padding: 8px 5%; border-bottom: 1px solid #e9ecef; display: flex; justify-content: flex-start; }
+    .hw-backbtn { border: none; border-radius: 999px; padding: 8px 14px; background: #16423c; color: #fff; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .hw-backbtn i { font-size: 14px; }
+
+    /* Media presentation tweaks */
+    .hw-gallery { padding: 28px 0 48px; }
+    .hw-media-grid { max-width: 980px; }
+    .hw-media-card { margin: 0 auto; }
+
+    /* Make images smaller but fully visible */
+    .hw-media-card img {
+      max-width: 500px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    /* Default: landscape videos (horizontal) */
+    .hw-media-card.hw-video video {
+      width: 100%;
+      height: auto;
+      /* Avoid relying solely on aspect-ratio for broader browser support */
+      min-height: 220px;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #c9c5c5;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      display: block;
+    }
+
+    /* Exception: portrait for Hiranyakeshi */
+    .hw-video-portrait video {
+      aspect-ratio: auto;
+      max-height: 80vh;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* Title row aesthetics */
+    .hw-title-row { border-top: 1px solid #dee2e6; }
+    .hw-title { color: #16423c; }
+    .hw-book-btn i { color: #fff; }
+
+    @media (max-width: 768px) {
+      .hw-media-grid { padding: 0 4%; }
+      .hw-hero { height: 36vh; }
+    }
+  </style>
+</head>
+<body class="plain-page">
+
+  <!-- Hidden Waterfalls Hero Section -->
+  <section class="hw-hero">
+    <div class="hw-hero-content">
+      <h1 class="hw-hero-title">Hidden Waterfalls</h1>
+      <p class="hw-hero-subtitle">Explore the hidden gems of Amboli Hill Station</p>
+    </div>
+  </section>
+
+ <!-- 1. Hiranyakeshi Hidden Waterfall (portrait video) -->
+  <section class="hw-title-row">
+    <h1 class="hw-title">Hiranyakeshi Waterfall</h1>
+    <button class="hw-book-btn" data-waterfall="Hiranyakeshi Hidden Waterfall"><i class="fas fa-map-signs"></i> Book Guide</button>
+  </section>
+  <section class="hw-gallery">
+    <div class="hw-media-grid">
+      <div class="hw-media-card"><img src="../hiryankeshihiddenwaterfall.jpg" alt="Hiranyakeshi Water" /></div>
+      <div class="hw-media-card hw-video hw-video-portrait"><video controls preload="metadata"><source src="../hirnyakeshiwaterfall.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- 2. Kavlesaad Hidden Waterfall -->
+  <section class="hw-title-row">
+    <h1 class="hw-title">Twinning kavlesaad Waterfall</h1>
+    <button class="hw-book-btn" data-waterfall="Twining kavlesaad Waterfall"><i class="fas fa-map-signs"></i> Book Guide</button>
+  </section>
+  <section class="hw-gallery">
+    <div class="hw-media-grid">
+      <div class="hw-media-card"><img src="../Twiningkavlesaadwaterfall.jpg" alt="Twining kavlesaad Waterfall" /></div>
+      <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="../kavlesaadwaterfall.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- 3. Amboli Dam Waterfall -->
+  <section class="hw-title-row">
+    <h1 class="hw-title">Amboli Dam Waterfall</h1>
+    <button class="hw-book-btn" data-waterfall="Amboli Dam Waterfall"><i class="fas fa-map-signs"></i> Book Guide</button>
+  </section>
+  <section class="hw-gallery">
+    <div class="hw-media-grid">
+      <div class="hw-media-card"><img src="../fanaswadiwaterfall.jpg" alt="Fanaswadi Waterfall" /></div>
+      <div class="hw-media-card hw-video"><video controls preload="metadata"><source src="../Ambolidamwaterfall.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- Hidden Waterfalls CTA -->
+  <section class="places-cta">
+    <div class="places-cta-content">
+      <h2>Ready to Explore Hidden Waterfalls?</h2>
+      <p>Join us on guided tours to discover these amazing destinations</p>
+      <button class="places-cta-button">
+        <i class="fas fa-compass"></i>
+        Book a Guide
+      </button>
+    </div>
+  </section>
+  <script>
+
+    // Inside iframe: when user clicks a Book Guide button, ask parent to open BookGuide
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.hw-book-btn');
+      if (btn) {
+        const wf = btn.getAttribute('data-waterfall') || '';
+        if (window.parent) {
+          window.parent.postMessage({ type: 'OPEN_BOOK_GUIDE', waterfall: wf }, '*');
+        }
+        return;
+      }
+
+      // Bottom CTA button (no specific waterfall)
+      const cta = e.target.closest('.places-cta-button');
+      if (cta && window.parent) {
+        window.parent.postMessage({ type: 'OPEN_BOOK_GUIDE' }, '*');
+      }
+    });
+
+    // Back button: request parent to close the overlay
+    const backBtn = document.getElementById('hwBackBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function() {
+        if (window.parent) {
+          window.parent.postMessage({ type: 'CLOSE_PARTIAL' }, '*');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

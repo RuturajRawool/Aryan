@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="30" cy="30" r="28" fill="#2a9931" opacity="0.9"/>
+  
+  <!-- Mountain icon -->
+  <path d="M15 40L30 15L45 40H15Z" fill="white"/>
+  <path d="M30 25L35 35H25L30 25Z" fill="#2a9931"/>
+  
+  <!-- Waterfall -->
+  <path d="M35 40L40 55H30L35 40Z" fill="#4FC3F7" stroke="white" stroke-width="1"/>
+  
+  <!-- Text -->
+  <text x="70" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2a9931">Amboli Hills</text>
+  <text x="70" y="50" font-family="Arial, sans-serif" font-size="14" fill="#666">Nature's Paradise</text>
+</svg>
